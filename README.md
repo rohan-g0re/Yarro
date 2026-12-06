@@ -1,46 +1,40 @@
 # Yarro
-Yarro is a social networking website made in flask
-## Try it out
-[https://yarro.onrender.com](https://yarro.onrender.com)
 
-# Run locally
+<p align="center">
+  <img src="docs/img/cover.jpg" alt="Yarro cover" width="560">
+</p>
 
-## Requirements
-- python 3.6+
-- mysql server (optional)
+Yarro is a small social networking site built with Flask. Members post text or images to one shared timeline, react to posts, search for users and chat one-to-one. Live demo: [yarro.onrender.com](https://yarro.onrender.com)
 
-## Usage
-- clone the repo
+## Architecture
+
+<p align="center">
+  <img src="docs/img/architecture.png" alt="Yarro architecture" width="820">
+</p>
+
+The browser loads Jinja pages, calls the JWT-protected REST API and talks to the Socket.IO chat. All three read and write through `app/db`, on sqlite or mysql.
+
+## Run locally
+
+Requires Python 3.6+ (a MySQL server is optional).
+
 ```
 git clone https://github.com/asyncdoggo/Yarro.git
-```
-- install requirements using pip
-```
 python -m pip install -r requirements.txt
 ```
 
-- create a file with name `.env` in the project root with following variables
+Create a `.env` file in the project root:
+
 ```
-# database engine to be used, currently supported (mysql, sqlite)
 DB_ENGINE = sqlite
-
-# jwt secret
 SECRET_KEY=super-secret-key
-
-
-# email secrets
 EMAIL=email@example.com
 EMAIL_PASSWORD=password
-
-# Database connection parameters
-# set all to blank if using sqlite
+# database settings: leave blank for sqlite
 HOST=localhost
 USERNAME=example
 PASSWORD=password
 DATABASE=yarrodb
 ```
 
-- open http://localhost:3000
-host and port can be changed in run.py
-
-
+Run `python run.py` and open http://localhost:3000 (host and port are set in `run.py`).
